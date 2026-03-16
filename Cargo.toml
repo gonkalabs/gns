@@ -1,0 +1,40 @@
+[package]
+name = "gns-contract"
+version = "0.1.0"
+authors = ["gonkalabs"]
+edition = "2021"
+description = "Gonka Name Service — ENS-style name registry for the Gonka blockchain"
+license = "MIT"
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[features]
+# Use this feature for wasm builds (disables backtraces etc.)
+library = []
+
+[dependencies]
+cosmwasm-std = { version = "2.1", features = ["cosmwasm_2_0"] }
+cosmwasm-schema = "2.1"
+cw-storage-plus = "2.0"
+cw2 = "2.0"
+schemars = "0.8"
+serde = { version = "1.0", default-features = false, features = ["derive"] }
+thiserror = "1.0"
+# rmp 0.8.15 requires edition2024 (Rust ≥ 1.85). Pin to 0.8.14 which uses edition2021.
+rmp = "=0.8.14"
+rmp-serde = "=1.3.0"
+
+[dev-dependencies]
+cosmwasm-vm = { version = "2.1", features = ["iterator"] }
+
+[profile.release]
+opt-level = 3
+debug = false
+rpath = false
+lto = true
+debug-assertions = false
+codegen-units = 1
+panic = "abort"
+incremental = false
+overflow-checks = true

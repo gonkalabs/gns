@@ -1,0 +1,25 @@
+# macOS
+.DS_Store
+
+# Rust
+/target/
+**/*.rs.bk
+
+# Build artifacts
+/artifacts/*.wasm
+/artifacts/*.txt
+
+# Local env/secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.mnemonic
+
+# Node (if present for local tooling)
+**/node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
